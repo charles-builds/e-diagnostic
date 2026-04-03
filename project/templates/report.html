@@ -1,0 +1,45 @@
+{% extends 'labbase.html' %}
+{% block content %}
+    <div class="container-fluid">
+       
+        <center><h1>Create Test Report</h1></center>
+   <center> <form method="POST" class="post-form" action="/reportaction/{{logins.bid}}">
+        {% csrf_token %}
+        <table class="table table-striped table-bordered table-sm" style="width: 60%">
+            <br>
+            <tr>
+                <td>Test Name:</td>
+                 <br>
+                <td><input type="text" name="tname" value="{{ tname }}"class="form-control" readonly> </td>
+               
+            </tr>
+            
+            <tr>
+                <td>Test Result:</td>
+                <td><input type="text" name="tresult" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Reference Range</td>
+                <td><input type="text" name="rrange" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Date</td>
+                <td><input type="date" name="rdate" class="form-control" required></td>
+            </tr>
+     
+            <tr>
+                <td></td>
+                <td><button type="submit" class="btn btn-success">SAVE</button>{{errmsg}}
+
+                </td>
+            </tr>
+        </table>
+        </form>
+    </center>
+    <br><br><br><br><br><br>
+    <br><br><br><br><br><br>
+        <div style="background-color: lightsalmon;">&nbsp;</div>
+    </div>
+</body>
+</html>
+{% endblock %}

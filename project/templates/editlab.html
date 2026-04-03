@@ -1,0 +1,56 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+
+<form method="POST" action="/updatelab/{{logins.labname}}">
+    {% csrf_token %}
+    
+        {% comment %} <div class="form-group">
+            <label for="tid">TEST ID: </label>
+            <input type="number" name="tid" style="max-width: 300px"  value="{{ logins.tid }}" class="form-control"/>
+        </div>  {% endcomment %}
+        <div class="form-group">
+            <label for="labname"> Lab Name: </label>
+            <input type="text" name="labname" style="max-width: 300px"  value="{{ logins.labname }}"  class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="location">location </label>
+            <input type="text" name="location" style="max-width: 300px"  value="{{ logins.location }}"  class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="address">address </label>
+            <input type="text" name="address" style="max-width: 300px"  value="{{ logins.address }}"  class="form-control"/>
+        </div>
+     
+        <div class="form-group">
+            <label for="mobile"> Lab mobile no: </label>
+            <input type="text" name="mobile" style="max-width: 300px"  value="{{ logins.mobile }}"  class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="email"> Lab email  </label>
+            <input type="text" name="email" style="max-width: 300px"  value="{{ logins.email }}"  class="form-control"/>
+        </div> 
+        
+        <div class="form-group">
+            <label for="username"> username  </label>
+            <input type="text" name="username" style="max-width: 300px"  value="{{ logins.username }}" readonly class="form-control"/>
+        </div> 
+      
+
+
+
+
+        {% comment %} <div class="form-group">
+            <label for="timg">Test Image </label>
+            <input type="text" name="timg" style="max-width: 300px"  value="{{ login.timg }}" class="form-control"/>
+        </div> {% endcomment %}
+        {% comment %} <div class="form-group">
+            <label for="status">Status: </label>
+            <input type="number" name="status" style="max-width: 300px"  value="{{ login.status }}" class="form-control"/>
+        </div> {% endcomment %}
+        <button type="submit" class="btn btn-success">Update</button>
+</form>
+
+    
+    
+
+{% endblock %}

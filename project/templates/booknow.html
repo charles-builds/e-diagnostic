@@ -1,0 +1,76 @@
+{% extends 'patientbase.html' %}
+{% block title %}Order Form {% endblock %}
+{% block content %}
+
+<div class="containe inner-conten common-bg login-bg">
+    <div class="container">
+        <div class="card-width">
+            <div class="card card-form mb-5">
+                <div class="card-header bg-dark text-center py-">
+                    <h2 class="text-white mb-0 text-uppercase">Book Now</h2>
+                </div>
+                <div class="card-bottom-img"></div>
+
+                <div class="card-body">
+
+                     <form action="/bookaction/{{tid}}/" method="post" class="for-date-time">
+                        {% csrf_token %}
+                        <center>
+
+                        <table class="table table-striped table-bordered table-sm" style="width: 50%">
+                            
+                            <tr>
+                                <td>Username:</td>
+                                <td><input type="text" name="username" value="{{username}}"class="form-control" readonly></td>
+                            </tr>
+                            <tr>
+                                <td>Booking Date</td>
+                                <td><input type="date" name="bdate" class="form-control" required></td>
+                            </tr>
+                            <tr>
+                                <td>Booking Time</td>
+                                <td>
+                                <select name="btime" class="form-control">
+                                    <option value="07:00 AM-10:00 AM">07:00 AM-10:00 AM</option>
+                                    <option value="10:00 AM-12:00 PM">10:00 AM-12:00 PM</option>
+                                    <option value="12:00 PM-02:00 PM">12:00 PM-02:00 PM</option>
+                                   
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td> Payment Method</td>
+                            <td>
+                            <select name="paymethod" class="form-control">
+                                <option value="Online-payment">Online-payment</option>
+                                <option value="On Spot">On Spoot</option>
+                                
+                               
+                            </select>
+                        </td>
+                    </tr>
+                
+                            {% comment %} <tr>
+                                <td>Test image</td>
+                                <td><input type="file" name="timg" required></td>
+                            </tr> {% endcomment %}
+                        </table>
+                              <br><br>
+                                <button type="submit" class="btn btn-success">Book Now</button>
+                                    <a href="/home" class="btn btn-primary">Home</button></a>
+                                
+                          
+                       
+                    </center>
+
+                       
+                    </form>
+                    <div style="background-color: yellow;">{{errmsg}}</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

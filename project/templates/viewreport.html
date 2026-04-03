@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Test Report</title>
+	<style>
+		/* Custom Styles */
+		body {
+			font-family: 'Open Sans', sans-serif;
+			background-color: #f4f4f4;
+			margin: 0;
+			padding: 0;
+		}
+		.container {
+			max-width: 900px;
+			margin: 0 auto;
+			padding: 20px;
+			background-color: #fff;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+			border-radius: 5px;
+			overflow: hidden;
+		}
+		h1, h2 {
+			font-weight: 600;
+			text-align: center;
+			margin-top: 0;
+			margin-bottom: 10px;
+		}
+		table {
+			border-collapse: collapse;
+			width: 100%;
+			margin-bottom: 20px;
+		}
+		th, td {
+			padding: 12px 15px;
+			text-align: left;
+			border-bottom: 1px solid #ddd;
+		}
+		th {
+			background-color: #f7f7f7;
+		}
+		ul {
+			margin: 0;
+			padding: 0;
+			list-style: none;
+			margin-bottom: 20px;
+		}
+		ul li {
+			margin-bottom: 5px;
+		}
+		.note {
+			font-style: italic;
+			font-size: 0.9em;
+		}
+		@media print {
+    img {
+        position: absolute;
+        top: 100px;
+        left: 310px;
+        width: 150px;
+        height: auto;
+    }
+}
+	</style>
+</head>
+<body>
+	<br><br><br>
+	<br>
+	
+
+	<div class="container">
+		<h1>{{labs.labname}}</h1>
+		<img src="{% static 'image1.jpg' %}" alt="Lab image" style="position: absolute; top: 100px; left: 310px; width: 150px; height: auto;">
+		<ul>
+		<center>	<li><strong>Address:</strong> {{labs.address}}</li>
+			<li><strong>mobile:</strong> {{labs.mobile}}</li>
+			<li><strong>Email:</strong> {{labs.email}}</li>
+            <li><strong>location:</strong> {{labs.location}}</li></center>
+		</ul>
+		<hr>
+		<p style="text-align:right;"><strong> Date:</strong>{{ report.rdate}}</p>
+		<ul>
+			<li><strong> Patient Name:</strong>{{user.firstname}} {{user.lastname}}</li>
+			<li><strong>mobile:</strong> {{user.mobile}}</li>
+			<li><strong>Email:</strong> {{user.email}}</li>
+			<li><strong>Tested date </strong> {{report.rdate}} {{report.rtime}}</li>
+           
+		</ul>
+		<br><br>
+		<table>
+			<tr>
+				<th>Test</th>
+				<th>Result</th>
+				<th>Reference Range</th>
+				
+			</tr>
+			<tr>
+				<td>{{ report.tname}}</td>
+				<td>{{ report.tresult}}</td>
+				<td>{{ report.rrange}}</td>
+			</tr>
+		
+		</table>
+		<br><br>
+		<center><button onclick="window.print()" style="background-color: #4CAF50; color: white;">Print this page</button>
+<br>
+			<br>
+		<button><a href="/home" class="btn btn-primary">Home</button></a></center>
+		<br><br><br><br><br><br><br><br><br>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends 'adminbase.html' %}
+
+{% block content %}
+    <center>
+    <table class="table table-striped table-bordered table-sm" textcolor='black'>
+        <thead class="thead-dark">
+            <tr>
+                <th>Testname</th>
+                <th>Labname</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Current Status</th>
+                <th>About Report</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.tname }}</td>
+                <td>{{ booking.labname }}</td>
+                <td>{{ booking.date }}</td>
+                <td>{{ booking.time }}</td>
+                <td>
+                    {% if booking.status == 1 or booking.status == 0 %}
+                        <span class="text">Patient Arrived Not</span>
+                    {% elif booking.status == 3 or booking.status == 4 %}
+                        <span class="text">Test is Completed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if booking.status == 4 %}
+                        <span class="text">Report Generated</span>
+                    {% elif booking.status == 3 %}
+                        <span class="text">Report Not Generated</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </center>
+{% endblock %}

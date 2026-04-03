@@ -1,0 +1,43 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+<center>
+<table class="table table-striped table-bordered table-sm" textcolor='black'>
+    <thead class="thead-dark">
+    <tr>
+    <th>Username</th>  
+    <th>Lab name</th>
+    <th>location</th>
+    <th>Lab Address</th>
+    <th>Lab mobile no:</th>
+    <th>email</th>
+ 
+    <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for lab in labs %}
+    <tr>
+        
+     <td>{{lab.username }}</td>
+    <td>{{lab.labname }}</td>
+    <td>{{lab.location }}</td>
+    <td>{{lab.address }}</td>
+    <td>{{lab.mobile }}</td>
+    <td>{{lab.email}}</td>
+
+   
+   
+    <td>
+    <a href="/editlab/{{lab.labname }}"><span class="glyphicon glyphicon-pencil">Edit</span></a>
+    <a href="/dellab/{{lab.labname }}"><span class="glyphicon glyphicon-remove"></span>Delete</a>
+    </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</center>
+    <br>
+    <br>
+
+
+{% endblock %}

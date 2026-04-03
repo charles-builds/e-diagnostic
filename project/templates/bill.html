@@ -1,0 +1,94 @@
+{% extends 'patientbase.html' %}
+
+{% block title %}Success Booking Details {% endblock %}
+
+{% block content %}
+
+<div class="box inner-content login-bg pb-4">
+    <div class="container">
+        <div class="card-width">
+            <div class="card order-form mb-">
+                <div class="card-header bg-dark text-center py-">
+                    <h2 class="text-white mb-0 text-uppercase">Order Details</h2>
+                </div>
+                <div class="card-bottom-img"></div>
+
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Name</p>
+                                <p>
+                                    {{ labs.username }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Test Name</p>
+                                <p>{{ labs.tname }}
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Labname</p>
+                                <p>{{ labname }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Booked Time Slot: </p>
+                                <p>{{ labs.btime }}</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Booked Date: </p>
+                                <p>{{ labs.bdate }}</p>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Payment method</p>
+                                <p>{{ labs.paymethod }}</p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Total Price: </p>
+                                <p> {{ rate }} </p>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-6 col-md-6">
+                            <div class="group">
+                                <p>Payement Status: </p>
+                                {% if labs.status == 1 %}
+                                <p>Paid</p>
+                                {% elif labs.status == 0 %}
+                                <p>Not Paid</p>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+
+                       
+                        <div class="col-12">
+                            <div class="group">
+                                <a href="/viewpatient">
+                                    <button type="button" class="btn btn-dark custom-bt w-100">Back to Home</button>
+                                </a>
+                            </div>
+                        </div>
+  
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

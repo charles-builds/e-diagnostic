@@ -1,0 +1,100 @@
+{% extends 'labbase.html' %}
+
+{% block content %}
+<div class="app-main">
+    <div class="app-main__outer">
+        <div class="app-main__inner text-dark">
+            <div class="row">
+                <div class="col-md-6 col-xl-4">
+                    <div class="card mb-3 widget-content ">
+                        <div class="widget-content-outer">
+                            <div class="widget-content-wrapper">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading text-primary">Center Name</div>
+                                    <div class="widget-subheading">{{ labname }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xl-4">
+                    <div class="card mb-3 widget-content">
+                        <div class="widget-content-outer">
+                            <div class="widget-content-wrapper">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading text-success">Lab Admin Name</div>
+                                    <div class="widget-subheading">{{ username }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-xl-4">
+                    <div class="card mb-3 widget-content">
+                        <div class="widget-content-outer">
+                            <div class="widget-content-wrapper">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading text-danger">Address</div>
+                                    <div class="widget-subheading">{{ address }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br><br><br>
+             <div class="row">
+                <div class="col-md-12">
+                    <div class="main-card mb-3 card">
+                        <div class="card-header bg-success text-white">
+                            <span class="ml-">Completed Orders</span>
+                        </div>
+                        <div class="table-responsive">
+                          
+                            <table class="align-middle mb-0 table table-borderless table-striped table-hover">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" width="20px">NO.</th>
+                                        <th>
+                                        <th>Testname</th>
+                                        <th>Date</th>
+                                        <th>Time</th>
+                                        <th>Current Status </th>
+                                        <th>About Report</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for booking in bookings %}
+                                    <tr>
+                                        <td class="text-center text-muted">{{ forloop.counter }}</td>
+                                        <td>{{ booking.username }}</td>
+                                        <td>{{ booking.tname }}</td>
+                                        <td>{{ booking.date }}</td>
+                                        <td>{{ booking.time }}</td>
+                                        <td>
+                                            {% if booking.status == 1 or booking.status == 0 %}
+                                                <span class="text">Patient Arrived Not</span>
+                                            {% elif booking.status == 3 or booking.status == 4 %}
+                                                <span class="text">Test is Completed</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            {% if booking.status == 4 %}
+                                            <span class="text">Report Generated</span>
+                                        {% elif booking.status == 3 %}
+                                            <span class="text">Report Not Generated</span>
+                                        {% endif %}
+                                    </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                         
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

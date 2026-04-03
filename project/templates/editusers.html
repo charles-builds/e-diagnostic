@@ -1,0 +1,42 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+<center>
+<table class="table table-striped table-bordered table-sm" textcolor='black'>
+    <thead class="thead-dark">
+    <tr>
+    {% comment %} <th>User ID</th> {% endcomment %}
+    <th>UserName</th>
+    <th>Password</th>
+    <th>Role</th>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>Mobile</th>
+    <th>email</th>
+    <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for login in logins %}
+    <tr>
+    {% comment %} <td>{{ login.userid }}</td> {% endcomment %}
+    <td>{{ login.username }}</td>
+    <td>{{ login.password }}</td>
+    <td>{{ login.role }}</td>
+    <td>{{ login.firstname }}</td>
+    <td>{{ login.lastname }}</td>
+    <td>{{ login.mobile }}</td>
+    <td>{{ login.email }}</td>
+    <td>
+    <a href="/editlogin/{{ login.username }}"><span class="glyphicon glyphicon-pencil">Edit</span></a>
+    <a href="/deletelogin/{{ login.username }}"><span class="glyphicon glyphicon-remove"></span>Delete</a>
+    </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</center>
+    <br>
+    <br>
+    <center><a href="/signup" class="btn btn-primary">Add New Record</a></center>
+
+{% endblock %}

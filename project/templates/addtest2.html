@@ -1,0 +1,50 @@
+{% extends 'adminbase.html' %}
+{% block content %}
+    <div class="container-fluid">
+       
+        <center><h1>Add test</h1></center>
+   <center> <form method="POST" class="post-form" action="addtestaction2">
+        {% csrf_token %}
+        <table class="table table-striped table-bordered table-sm" style="width: 60%">
+            <br>
+            <tr>
+                <td>Labname:</td>
+                 <br>
+                <td><input type="text" name="labname" class="form-control" required> </td>
+               
+            </tr>
+            
+            <tr>
+                <td>TestName:</td>
+                <td><input type="text" name="tname" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Test description</td>
+                <td><textarea name="tdes" class="form-control" required></textarea></td>
+            </tr>
+            <tr>
+                <td>Amount</td>
+                <td><input type="text" name="rate" class="form-control" required></td>
+            </tr>
+
+            {% comment %} <tr>
+                <td>Test image</td>
+                <td><input type="file" name="timg" required></td>
+            </tr> {% endcomment %}
+     
+            <tr>
+                <td></td>
+                <td><button type="submit" class="btn btn-success">SAVE</button>{{errmsg}}
+                    <a href="home" class="btn btn-primary">Home</button>
+                </td>
+            </tr>
+        </table>
+        </form>
+    </center>
+    <br><br><br><br><br><br>
+    <br><br><br><br><br><br>
+        <div style="background-color: lightsalmon;">&nbsp;</div>
+    </div>
+</body>
+</html>
+{% endblock %}

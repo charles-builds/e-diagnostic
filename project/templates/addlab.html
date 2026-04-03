@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <title>Register</title>
+</head>
+<body>
+    <div class="container-fluid">
+        {% load static %}
+        <center><img src="{% static '1234.jpg' %}" alt="person image"/></center>
+        <center>
+        <h1>Add lab</h1>
+    <form method="POST" class="post-form" action="/addlabaction/">
+        {% csrf_token %}
+
+        <table class="table table-striped table-bordered table-sm" style="width: 50%">
+            <tr>
+                <td>Lab Name:</td>
+                <td><input type="text" name="txtlabname" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Location:</td>
+                <td><input type="text" name="txtlocation" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Address:</td>
+                <td><textarea name="txtaddress" class="form-control" required></textarea></td>
+            </tr>
+         
+            <tr>
+                <td>Mobile:</td>
+                <td><input type="text" name="txtmobile" pattern="[0-9]{10}" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td><input type="email" name="txtemail" class="form-control" required></td>
+            </tr>
+            
+            <tr>
+                <td>Username:</td>
+                <td><input type="text" name="txtusername" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td>Password:</td>
+                <td><input type="password" name="txtpassword" class="form-control" required></td>
+            </tr>
+            <tr>
+                <td></td>
+                <td><button type="submit" class="btn btn-success">SAVE</button>{{errmsg}}
+                    <a href="/home/" class="btn btn-primary">Home</button>
+                </td>
+            </tr>
+        </table>
+               
+        </form>
+    </center>
+        <div style="background-color: lightsalmon;">&nbsp;</div>
+    </div>
+</body>
+</html>

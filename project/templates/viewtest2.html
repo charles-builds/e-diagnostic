@@ -1,0 +1,40 @@
+{% extends 'labbase.html' %}
+{% block content %}
+<center>
+    <br>
+    <br>
+<table class="table table-striped table-bordered table-sm" textcolor='black' style="width: 75%;">
+    <thead class="thead-dark">
+    <tr>
+    
+    <th>Testname</th>
+    <th>Test Description</th>
+    <th>Amount</th>
+
+ 
+    <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for test in logins %}
+    <tr>
+
+    <td>{{ test.tname }}</td>
+    <td>{{ test.tdes }}</td>
+    <td>{{ test.rate }}</td>
+   
+   
+    <td>
+    <a href="/edittest/{{ test.tid }}"><span class="glyphicon glyphicon-pencil">Edit</span></a>
+    <a href="/deltest/{{ test.tid }}"><span class="glyphicon glyphicon-remove"></span>Delete</a>
+    </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</center>
+    <br>
+    <br>
+
+
+{% endblock %}

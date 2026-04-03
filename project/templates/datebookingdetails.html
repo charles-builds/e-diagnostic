@@ -1,0 +1,114 @@
+{% extends 'labbase.html' %}
+{% block title %}Booking Details{% endblock %}
+{% block content %}
+
+<div class="container inner-conten common-bg login-bg">
+    <div class="card card-form mb-5">
+        <div class="card-header bg-dark text-center py-2">
+            <h2 class="text-white mb-0 text-uppercase"> Todays Bookings</h2>
+        </div>
+        <div class="card-bottom-img"></div>
+        <div class="card-body">
+            {% if not test_bookings %}
+            <p>No bookings found.</p>
+            {% else %}
+            {% for test, bookings in test_bookings.items %}
+            <h2>{{ test }}</h2>
+            <table class="table table-striped table-bordered table-sm">
+                <thead>
+                    <tr>
+                        <th scope="col">Username</th>
+                        <th scope="col">Booking Time</th>
+                        <th scope="col">Cuurent Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.username }}</td>
+                        <td>{{ booking.btime }}</td>
+                        <td>
+                            {% if  booking.status == 1 or booking.status == 0 %}
+                        <a href="/cstatus/{{ booking.bid }}"><span class="glyphicon glyphicon-pencil">patient arrived</span></a>
+                            {% elif booking.status == 3 or booking.status == 4%}
+                            <span class="glyphicon glyphicon-pencil">Completed</span>
+                        </td>
+                        {% endif %}
+                        <td>
+                            {% if  booking.status == 4 %}
+                            <button class="btn btn-primary">Report Generated</button>
+                    
+                            {% elif booking.status == 3 %}
+                          <a href="/report/{{ booking.bid}}" class="btn btn-primary">Report Generate</button>
+                          </td>
+                    
+                        {% endif %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% if not bookings %}
+            <p>No bookings found for {{ test }}.</p>
+            {% endif %}
+            {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+
+
+{% comment %} {% extends 'labbase.html' %}
+{% block content %}
+<center>
+    <br><br>
+<table class="table table-striped table-bordered table-sm" textcolor='black' style="width: 75%">
+    <thead class="thead-dark">
+    <tr>
+    <th>username</th>
+    <th>Testname</th>
+   
+    <th>Current status</th>
+    <th>Report Status</th>
+ 
+    </tr>
+    </thead>
+    <tbody>
+    {% for test in logins %}
+    <tr>
+    <td>{{ test.username }}</td>
+    <td>{{ test.tname }}</td>
+  
+   
+ 
+   
+   
+    <td>
+        {% if  test.status == 1 or test.status == 0 %}
+    <a href="/cstatus/{{ test.bid }}"><span class="glyphicon glyphicon-pencil">patient arrived</span></a>
+        {% elif test.status == 3 or test.status == 4%}
+        <a href="/cstatus/{{ test.bid }}"><span class="glyphicon glyphicon-pencil">Completed</span></a>
+    </td>
+    {% endif %}
+    <td>
+        {% if  test.status == 4 %}
+        <button class="btn btn-primary">Report Generated</button>
+
+        {% elif test.status == 3 %}
+      <a href="/report/{{ test.bid}}" class="btn btn-primary">Report Generate</button>
+      </td>
+
+    {% endif %}
+  
+    </tr>
+    {% endfor %}
+    </tbody>
+    </table>
+</center>
+    <br>
+    <br>
+
+
+{% endblock %} {% endcomment %}

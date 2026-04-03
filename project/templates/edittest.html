@@ -1,0 +1,42 @@
+{% extends 'labbase.html' %}
+{% block content %}
+<center><h1>Edit Test</h1></center>
+<center><form method="POST" action="/updatetest/{{logins.tid}}">
+    {% csrf_token %}
+    
+        {% comment %} <div class="form-group">
+            <label for="tid">TEST ID: </label>
+            <input type="number" name="tid" style="max-width: 300px"  value="{{ login.tid }}" class="form-control"/>
+        </div>  {% endcomment %}
+        <div class="form-group">
+            <label for="tname"> Test Name: </label>
+            <input type="text" name="tname" style="max-width: 300px"  value="{{ logins.tname }}"  class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="tdes">Test Description </label>
+            <input type="text" name="tdes" style="max-width: 300px"  value="{{ logins.tdes }}" class="form-control"/>
+        </div>
+    <div class="form-group">
+        <label for="labname">Labname </label>
+        <input type="text" name="labname" style="max-width: 300px"  value="{{ logins.labname }}" class="form-control" readonly/>
+   
+</div>
+    <div class="form-group">
+    <label for="rate">Amount </label>
+    <input type="text" name="rate" style="max-width: 300px"  value="{{ logins.rate }}" class="form-control"/>
+</div>
+        {% comment %} <div class="form-group">
+            <label for="timg">Test Image </label>
+            <input type="text" name="timg" style="max-width: 300px"  value="{{ login.timg }}" class="form-control"/>
+        </div> {% endcomment %}
+        {% comment %} <div class="form-group">
+            <label for="status">Status: </label>
+            <input type="number" name="status" style="max-width: 300px"  value="{{ login.status }}" class="form-control"/>
+        </div> {% endcomment %}
+        <button type="submit" class="btn btn-success">Update</button>
+</form></center>
+
+    
+    
+
+{% endblock %}
